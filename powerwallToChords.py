@@ -62,6 +62,7 @@ class PW_Aggregator:
     def poll_pw(self):
         '''Poll Tesla and add data to the set of Aggregators'''
         pw_success = False
+        retry_count = 0
         while not pw_success:
             try:
                 # pw.grid() will make a request to Tesla
@@ -76,8 +77,12 @@ class PW_Aggregator:
                 print('Exception during Tesla API access')
                 print(e)
             if not pw_success:
+                if retry_count < 10:
+                    print(f'Retry failed {retry_count} times, exiting so that the service can be restarted.')
+                    sys.exit(1)
                 time.sleep(6)
                 print('Retrying Tesla access')
+                retry_count += 1
 
         self.time_aggregator.add(time=data_time, value=data_time)
         self.grid_aggregator.add(time=data_time, value=power['site'])
