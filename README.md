@@ -54,7 +54,7 @@ The configuration file for _PowerwallToChords_ looks like:
         "timezone": "America/Denver",
         "pw_auth_path": "~/",
         "poll_secs": 6,
-        "avg_count": 11,
+        "avg_count": 10,
         "debug": false
     },
     "chords": {
