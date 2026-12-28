@@ -72,6 +72,20 @@ The configuration file for _PowerwallToChords_ looks like:
 cached so that calls will not be made any more often than 5s).
 - `avg_count`: Number of values that are collected, averaged, and then sent to CHORDS.
 
+## CHORDS Variables
+
+The CHORDS instrument needs a variable for each of these short names:
+
+| Short name | Value over the averaging window |
+|------------|---------------------------------|
+| `grid`, `solar`, `battery`, `load` | Mean power (W) |
+| `level`    | Mean battery level (%) |
+| `grid_up`  | Minimum: 1 = connected to the grid, 0 = not connected |
+| `islanded` | Maximum: 1 = intentionally disconnected from the grid, 0 = not |
+
+A power outage is `grid_up=0` with `islanded=0`. A value is left out of the
+record when Tesla didn't provide it, so a missing `grid_up` means _unknown_.
+
 ## Linux Service
 
 _linux/powerwalltochords.service_ provides a typical service
